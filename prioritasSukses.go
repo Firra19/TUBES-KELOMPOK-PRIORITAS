@@ -73,9 +73,13 @@ func main() {
 					fmt.Println("----------------------")
 					fmt.Println("Nama:", data[i].namaPaket)
 					fmt.Println("Hotel:", data[i].hotel)
+					fmt.Println("Harga Hotel:", data[i].biayaHotel)
 					fmt.Println("Kuliner:", data[i].kuliner)
+					fmt.Println("Harga Kuliner:", data[i].biayaKuliner)
 					fmt.Println("Wisata:", data[i].wisata)
+					fmt.Println("Harga Wisata:", data[i].biayaWisata)
 					fmt.Println("Transport:", data[i].transportasi)
+					fmt.Println("Harga Transport:", data[i].biayaTransportasi)
 					fmt.Println("Total:", data[i].total)
 				}
 			}
@@ -100,8 +104,11 @@ func main() {
 
 		case 6:
 			fmt.Println("\n--- CARI NAMA ---")
+
+			fmt.Scanln()
+
 			fmt.Print("Masukkan nama paket: ")
-			fmt.Scanln(&targetString)
+			fmt.Scan(&targetString)
 
 			hasilCari = seqSearch(&data, jumlahData, targetString)
 
@@ -115,6 +122,8 @@ func main() {
 
 		case 7:
 			fmt.Println("\n--- CARI TOTAL ---")
+
+			selectionSort(&data, jumlahData)
 			fmt.Print("Masukkan total harga: ")
 			fmt.Scan(&targetInt)
 
@@ -123,6 +132,8 @@ func main() {
 			if hasilCari != -1 {
 				fmt.Println("Ditemukan!")
 				fmt.Println("Nama:", data[hasilCari].namaPaket)
+				fmt.Println("Total:", data[hasilCari].total)
+
 			} else {
 				fmt.Println("Tidak ditemukan")
 			}
@@ -145,7 +156,7 @@ func hitungTotal(arr *tabPaket, i int) { //jadi ntar jumlahin semua biaya yang a
 
 func isiPaket(arr *tabPaket, n *int) {
 
-	arr[0].namaPaket = "Paket Hemat Bandung"
+	arr[0].namaPaket = "Pakethbdg"
 	arr[0].hotel = "Hotel NEO"
 	arr[0].biayaHotel = 500000
 	arr[0].kuliner = "Batagor Riri, Tjap Ayam,"
@@ -156,7 +167,7 @@ func isiPaket(arr *tabPaket, n *int) {
 	arr[0].biayaTransportasi = 80000
 	hitungTotal(arr, 0)
 
-	arr[1].namaPaket = "Paket sedang Bandung"
+	arr[1].namaPaket = "Paketsbdg"
 	arr[1].hotel = "Hotel Zodiac"
 	arr[1].biayaHotel = 800000
 	arr[1].kuliner = "Ayam Jukut, Sate Begawan,"
@@ -167,7 +178,7 @@ func isiPaket(arr *tabPaket, n *int) {
 	arr[1].biayaTransportasi = 120000
 	hitungTotal(arr, 1)
 
-	arr[2].namaPaket = "Paket Premium Bandung"
+	arr[2].namaPaket = "Paketpbdg"
 	arr[2].hotel = "Hotel Aston"
 	arr[2].biayaHotel = 850000
 	arr[2].kuliner = "Sop Burtok, Sate Saikoro,"
@@ -178,7 +189,7 @@ func isiPaket(arr *tabPaket, n *int) {
 	arr[2].biayaTransportasi = 500000
 	hitungTotal(arr, 2)
 
-	arr[3].namaPaket = "Paket Hemat Yogyakarta"
+	arr[3].namaPaket = "Pakethjogja"
 	arr[3].hotel = "Hotel New Atrium"
 	arr[3].biayaHotel = 350000
 	arr[3].kuliner = "Nasi Kucing, Garang Asem,"
@@ -189,7 +200,7 @@ func isiPaket(arr *tabPaket, n *int) {
 	arr[3].biayaTransportasi = 80000
 	hitungTotal(arr, 3)
 
-	arr[4].namaPaket = "Paket Sedang Yogyakarta"
+	arr[4].namaPaket = "Paketsjogja"
 	arr[4].hotel = "Jambuluwuk Boutique Hotel"
 	arr[4].biayaHotel = 750000
 	arr[4].kuliner = "Gudeg, Sate Klathak,"
@@ -200,7 +211,7 @@ func isiPaket(arr *tabPaket, n *int) {
 	arr[4].biayaTransportasi = 150000
 	hitungTotal(arr, 4)
 
-	arr[5].namaPaket = "Paket Premium Yogyakarta"
+	arr[5].namaPaket = "Paketpjogja"
 	arr[5].hotel = "Grand Hotel De Djokja"
 	arr[5].biayaHotel = 1500000
 	arr[5].kuliner = "Iga bakar, Sate Ratu,"
@@ -211,7 +222,7 @@ func isiPaket(arr *tabPaket, n *int) {
 	arr[5].biayaTransportasi = 600000
 	hitungTotal(arr, 5)
 
-	arr[6].namaPaket = "Paket Hemat Bali"
+	arr[6].namaPaket = "Pakethbali"
 	arr[6].hotel = "Bloo Bali Hotel"
 	arr[6].biayaHotel = 450000
 	arr[6].kuliner = "Nasi Tempong, Ayam Kremes,"
@@ -222,7 +233,7 @@ func isiPaket(arr *tabPaket, n *int) {
 	arr[6].biayaTransportasi = 100000
 	hitungTotal(arr, 6)
 
-	arr[7].namaPaket = "Paket Sedang Bali"
+	arr[7].namaPaket = "Paketsbali"
 	arr[7].hotel = "Tekuni Dua Hotel"
 	arr[7].biayaHotel = 600000
 	arr[7].kuliner = "Nasi Campur, Bakso,"
@@ -233,7 +244,7 @@ func isiPaket(arr *tabPaket, n *int) {
 	arr[7].biayaTransportasi = 150000
 	hitungTotal(arr, 7)
 
-	arr[8].namaPaket = "Paket Premium Bali"
+	arr[8].namaPaket = "Paketpbali"
 	arr[8].hotel = "The Westin Resort Nusa Dua"
 	arr[8].biayaHotel = 1500000
 	arr[8].kuliner = "Babi Guling, Ayam Betutu"
@@ -244,19 +255,19 @@ func isiPaket(arr *tabPaket, n *int) {
 	arr[8].biayaTransportasi = 500000
 	hitungTotal(arr, 8)
 
-	*n = 93
+	*n = 9
 }
 
-func seqSearch(arr *tabPaket, n int, target string) int {
+func seqSearch(arr *tabPaket, n int, target string) int { //bisa ga di urut dulu datanya
 	for i := 0; i < n; i++ {
-		if arr[i].namaPaket == target {
+		if (*arr)[i].namaPaket == target {
 			return i
 		}
 	}
 	return -1
 }
 
-func binSearch(arr *tabPaket, n int, target int) int {
+func binSearch(arr *tabPaket, n int, target int) int { //harus diurut dulu data nya
 	var left, right, mid int
 	left = 0
 	right = n - 1
@@ -274,7 +285,7 @@ func binSearch(arr *tabPaket, n int, target int) int {
 	return -1
 }
 
-func selectionSort(arr *tabPaket, n int) {
+func selectionSort(arr *tabPaket, n int) { //langsung cari data
 	var idx int
 	var temp paketTravelling
 
@@ -291,7 +302,7 @@ func selectionSort(arr *tabPaket, n int) {
 	}
 }
 
-func insertionSort(arr *tabPaket, n int) {
+func insertionSort(arr *tabPaket, n int) { //membandingkan
 	var pass, j int
 	var temp paketTravelling
 	pass = 1
@@ -308,35 +319,47 @@ func insertionSort(arr *tabPaket, n int) {
 	}
 }
 
-func tambahPaket(arr *tabPaket, n *int) { //ini kalo mau buat tambah paket baru
+func tambahPaket(arr *tabPaket, n *int) {
 	if *n >= NMAX {
 		fmt.Println("Kapasitas paket sudah penuh!")
 		return
 	}
+
 	var paketBaru paketTravelling
+
 	fmt.Print("Masukkan nama paket: ")
 	fmt.Scan(&paketBaru.namaPaket)
 
 	fmt.Print("Masukkan nama hotel: ")
 	fmt.Scan(&paketBaru.hotel)
 
+	fmt.Print("Masukkan biaya hotel: ")
+	fmt.Scan(&paketBaru.biayaHotel)
+
 	fmt.Print("Masukkan nama kuliner: ")
 	fmt.Scan(&paketBaru.kuliner)
+
+	fmt.Print("Masukkan biaya kuliner: ")
+	fmt.Scan(&paketBaru.biayaKuliner)
 
 	fmt.Print("Masukkan nama wisata: ")
 	fmt.Scan(&paketBaru.wisata)
 
+	fmt.Print("Masukkan biaya wisata: ")
+	fmt.Scan(&paketBaru.biayaWisata)
+
 	fmt.Print("Masukkan nama transportasi: ")
 	fmt.Scan(&paketBaru.transportasi)
+
+	fmt.Print("Masukkan biaya transportasi: ")
+	fmt.Scan(&paketBaru.biayaTransportasi)
 
 	paketBaru.total = paketBaru.biayaHotel + paketBaru.biayaKuliner + paketBaru.biayaWisata + paketBaru.biayaTransportasi
 
 	(*arr)[*n] = paketBaru
-
 	*n++
 
 	fmt.Println("Paket baru berhasil ditambahkan!")
-
 }
 
 func deletePaket(arr *tabPaket, n *int) {
